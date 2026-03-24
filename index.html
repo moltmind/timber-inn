@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Timber Inn Bar & Grill | Downsville, WI | Since 1855</title>
+  <meta name="description" content="The Timber Inn Bar & Grill - Historic bar and restaurant in Downsville, Wisconsin. Hand-cut locally raised steaks, juicy burgers, full bar. Established 1855.">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --timber: #5c3a1e;
+      --timber-dark: #3a2412;
+      --timber-light: #8b5e3c;
+      --cream: #faf5ee;
+      --cream-dark: #f0e8db;
+      --maroon: #6b1c23;
+      --maroon-light: #8b2832;
+      --gold: #c9a84c;
+      --gold-light: #dfc06a;
+      --black: #1a1410;
+      --text: #2a2018;
+      --text-light: #6b5d50;
+      --white: #ffffff;
+      --success: #4a7c3f;
+      --warm-shadow: rgba(92,58,30,0.15);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+    }
+
+    h1, h2, h3, .serif { font-family: 'Playfair Display', Georgia, serif; }
+
+    a { color: var(--maroon); text-decoration: none; }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(58,36,18,0.97);
+      backdrop-filter: blur(10px);
+      padding: 0 2rem;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+
+    .nav-brand span { color: var(--cream); font-weight: 400; font-size: 0.9rem; }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--cream-dark);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-phone {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+    }
+
+    .mobile-menu { display: none; background: none; border: none; color: var(--gold); font-size: 1.5rem; cursor: pointer; }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      background: linear-gradient(180deg, rgba(58,36,18,0.6) 0%, rgba(26,20,16,0.8) 100%),
+                  linear-gradient(135deg, var(--timber-dark) 0%, var(--timber) 50%, var(--timber-dark) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 2rem;
+    }
+
+    .hero-est {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 0.4rem 1.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 .gold { color: var(--gold); }
+
+    .hero-tagline {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--gold-light);
+      font-style: italic;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-sub {
+      color: var(--cream-dark);
+      font-size: 1rem;
+      margin-bottom: 2rem;
+      opacity: 0.8;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.8rem 2rem;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+    }
+
+    .btn-maroon { background: var(--maroon); color: var(--white); }
+    .btn-maroon:hover { background: var(--maroon-light); color: var(--white); }
+    .btn-gold { background: var(--gold); color: var(--timber-dark); }
+    .btn-gold:hover { background: var(--gold-light); color: var(--timber-dark); }
+    .btn-outline-light { background: transparent; border: 2px solid var(--cream); color: var(--cream); }
+    .btn-outline-light:hover { background: var(--cream); color: var(--timber-dark); }
+    .btn-sm { padding: 0.5rem 1.25rem; font-size: 0.8rem; }
+
+    /* ===== SECTION STYLING ===== */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-header { text-align: center; margin-bottom: 3rem; }
+    .section-tag {
+      color: var(--maroon);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 0.5rem;
+    }
+    .section-title { font-size: 2.5rem; color: var(--timber-dark); }
+    .section-sub { color: var(--text-light); font-size: 1rem; margin-top: 0.5rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: var(--gold);
+      margin: 1rem auto;
+    }
+
+    /* ===== FEATURES ===== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 4px 20px var(--warm-shadow);
+      transition: transform 0.3s;
+    }
+
+    .feature-card:hover { transform: translateY(-4px); }
+
+    .feature-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .feature-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-bottom: 0.5rem; color: var(--timber-dark); }
+    .feature-text { color: var(--text-light); font-size: 0.9rem; line-height: 1.6; }
+
+    /* ===== SPECIALS ===== */
+    .specials-section { background: var(--timber-dark); color: var(--cream); }
+    .specials-section .section-tag { color: var(--gold); }
+    .specials-section .section-title { color: var(--cream); }
+    .specials-section .section-sub { color: rgba(250,245,238,0.7); }
+
+    .specials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+
+    .special-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: all 0.3s;
+    }
+
+    .special-card:hover { border-color: var(--gold); background: rgba(255,255,255,0.1); }
+
+    .special-day {
+      background: var(--maroon);
+      color: var(--cream);
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      min-width: 48px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .special-info { flex: 1; }
+    .special-name { font-weight: 700; font-size: 1rem; margin-bottom: 0.25rem; }
+    .special-detail { font-size: 0.85rem; color: rgba(250,245,238,0.6); line-height: 1.5; }
+
+    /* ===== MENU PREVIEW ===== */
+    .menu-section { background: var(--cream-dark); }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .menu-card {
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px var(--warm-shadow);
+    }
+
+    .menu-card-img {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+
+    .menu-card-img.steaks { background: linear-gradient(135deg, #3a2412, #5c3a1e); }
+    .menu-card-img.burgers { background: linear-gradient(135deg, #6b1c23, #8b2832); }
+    .menu-card-img.apps { background: linear-gradient(135deg, #c9a84c, #8b5e3c); }
+    .menu-card-img.bar { background: linear-gradient(135deg, #1a1410, #3a2412); }
+
+    .menu-card-body { padding: 1.5rem; }
+    .menu-card-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-bottom: 0.5rem; }
+    .menu-card-text { color: var(--text-light); font-size: 0.9rem; line-height: 1.6; margin-bottom: 1rem; }
+
+    /* ===== REVIEWS ===== */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .review-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 1.75rem;
+      box-shadow: 0 4px 20px var(--warm-shadow);
+      position: relative;
+    }
+
+    .review-stars {
+      color: var(--gold);
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+      letter-spacing: 2px;
+    }
+
+    .review-text {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--text);
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+
+    .review-author {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--timber);
+    }
+
+    .review-source {
+      font-size: 0.75rem;
+      color: var(--text-light);
+    }
+
+    .review-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--success);
+      color: white;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    /* ===== HISTORY ===== */
+    .history-section { background: var(--timber-dark); color: var(--cream); }
+    .history-section .section-tag { color: var(--gold); }
+    .history-section .section-title { color: var(--cream); }
+
+    .history-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .history-text p {
+      color: rgba(250,245,238,0.8);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+
+    .history-visual {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .history-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .history-label {
+      font-size: 0.8rem;
+      color: rgba(250,245,238,0.5);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-top: 0.5rem;
+    }
+
+    .history-timeline {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .timeline-item { text-align: center; }
+    .timeline-year { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold); }
+    .timeline-desc { font-size: 0.75rem; color: rgba(250,245,238,0.5); margin-top: 0.25rem; }
+
+    /* ===== INFO ===== */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .info-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 4px 20px var(--warm-shadow);
+      text-align: center;
+    }
+
+    .info-card h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--timber-dark);
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .info-card p, .info-card li {
+      color: var(--text-light);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    /* ===== HAPPY HOUR BANNER ===== */
+    .happy-hour {
+      background: var(--maroon);
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .happy-hour h2 {
+      color: var(--gold);
+      font-size: 2rem;
+      text-transform: uppercase;
+    }
+
+    .happy-hour p {
+      color: var(--cream);
+      font-size: 1.1rem;
+      margin-top: 0.5rem;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-section { background: var(--cream-dark); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+    .form-input, .form-textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 2px solid var(--cream-dark);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: var(--white);
+      transition: border-color 0.2s;
+    }
+
+    .form-input:focus, .form-textarea:focus { border-color: var(--timber); outline: none; }
+    .form-textarea { min-height: 120px; resize: vertical; }
+
+    .contact-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--timber-dark);
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-detail {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 1.25rem;
+    }
+
+    .contact-detail-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--timber);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-detail-text { font-size: 0.9rem; line-height: 1.6; }
+    .contact-detail-label { font-weight: 700; color: var(--timber-dark); }
+
+    /* ===== CHATBOT ===== */
+    .chat-bubble {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--maroon);
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(107,28,35,0.4);
+      z-index: 200;
+      transition: transform 0.2s;
+      border: none;
+    }
+    .chat-bubble:hover { transform: scale(1.1); }
+
+    .chat-panel {
+      position: fixed;
+      bottom: 96px;
+      right: 24px;
+      width: 370px;
+      height: 500px;
+      background: var(--cream);
+      border: 1px solid var(--timber-light);
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .chat-panel.open { display: flex; }
+
+    .chat-header {
+      background: var(--timber-dark);
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--gold);
+    }
+    .chat-header-name { color: var(--gold); font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1rem; }
+    .chat-header-status { color: rgba(250,245,238,0.6); font-size: 0.7rem; }
+    .chat-close { background: none; border: none; color: var(--cream); font-size: 1.25rem; cursor: pointer; }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      background: var(--cream);
+    }
+
+    .chat-msg { display: flex; gap: 8px; max-width: 85%; }
+    .chat-msg.bot { align-self: flex-start; }
+    .chat-msg.user { align-self: flex-end; flex-direction: row-reverse; }
+    .chat-msg-avatar {
+      width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem; font-weight: 900; flex-shrink: 0;
+    }
+    .chat-msg.bot .chat-msg-avatar { background: var(--timber); color: var(--gold); }
+    .chat-msg.user .chat-msg-avatar { background: var(--cream-dark); color: var(--timber); }
+    .chat-msg-text { padding: 0.6rem 0.9rem; border-radius: 12px; font-size: 0.85rem; line-height: 1.5; }
+    .chat-msg.bot .chat-msg-text { background: var(--white); border: 1px solid var(--cream-dark); color: var(--text); }
+    .chat-msg.user .chat-msg-text { background: var(--maroon); color: var(--cream); }
+
+    .chat-quick { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 1rem 0.5rem; }
+    .chat-quick-btn {
+      background: var(--white); border: 1px solid var(--cream-dark); color: var(--maroon);
+      padding: 0.35rem 0.75rem; border-radius: 20px; font-size: 0.75rem; cursor: pointer; font-weight: 600; transition: all 0.2s;
+    }
+    .chat-quick-btn:hover { background: var(--maroon); color: var(--cream); border-color: var(--maroon); }
+
+    .chat-input-area {
+      display: flex; padding: 0.75rem; gap: 8px; border-top: 1px solid var(--cream-dark); background: var(--white);
+    }
+    .chat-input-area input {
+      flex: 1; background: var(--cream); border: 1px solid var(--cream-dark); border-radius: 25px;
+      padding: 0.5rem 1rem; color: var(--text); font-size: 0.85rem; outline: none; font-family: inherit;
+    }
+    .chat-input-area input:focus { border-color: var(--timber); }
+    .chat-send {
+      width: 36px; height: 36px; border-radius: 50%; background: var(--maroon); color: var(--cream);
+      border: none; cursor: pointer; font-size: 1rem;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--timber-dark);
+      color: var(--cream);
+      padding: 3rem 2rem;
+      border-top: 3px solid var(--gold);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .footer-brand h3 { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.25rem; margin-bottom: 0.75rem; }
+    .footer-brand p { color: rgba(250,245,238,0.6); font-size: 0.85rem; line-height: 1.6; }
+
+    .footer-col h4 { color: var(--gold); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem; }
+    .footer-col a { display: block; color: rgba(250,245,238,0.6); font-size: 0.85rem; padding: 0.3rem 0; }
+    .footer-col a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(201,168,76,0.2);
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      text-align: center;
+      max-width: 1100px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .footer-copy { color: rgba(250,245,238,0.4); font-size: 0.8rem; }
+    .footer-credit { color: rgba(250,245,238,0.3); font-size: 0.75rem; font-style: italic; margin-top: 0.5rem; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .mobile-menu { display: block; }
+      .hero h1 { font-size: 2.5rem; }
+      .features-grid { grid-template-columns: 1fr; }
+      .history-content { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .chat-panel { width: calc(100vw - 32px); right: 16px; bottom: 88px; height: 450px; }
+    }
+
+    /* ===== ANIMATIONS ===== */
+    .scroll-section { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+    .scroll-section.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">The Timber Inn <span>Bar & Grill</span></div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#specials">Specials</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#history">History</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:7156648350" class="nav-phone">(715) 664-8350</a>
+  <button class="mobile-menu" onclick="document.querySelector('.nav-links').style.display=document.querySelector('.nav-links').style.display==='flex'?'none':'flex'">&#9776;</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-est">Est. 1855 &bull; Downsville, Wisconsin</div>
+    <h1>The <span class="gold">Timber Inn</span></h1>
+    <div class="hero-tagline">Delicious Steaks & Burgers. Full Bar. Rich History.</div>
+    <p class="hero-sub">Hand-cut locally raised meats grilled to perfection in a historic Wisconsin landmark on the Red Cedar River.</p>
+    <div class="hero-buttons">
+      <a href="#menu" class="btn btn-maroon">View Menu</a>
+      <a href="#specials" class="btn btn-gold">Tonight's Special</a>
+      <a href="tel:7156648350" class="btn btn-outline-light">Call for Reservations</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="scroll-section">
+  <div class="container">
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">&#129385;</div>
+        <div class="feature-title">Hand-Cut Steaks</div>
+        <div class="feature-text">Our high quality meats are locally raised and processed. Hand-cut and grilled to perfection, our signature steaks have a flavor all their own.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#127828;</div>
+        <div class="feature-title">Juicy Burgers</div>
+        <div class="feature-text">Lightly seasoned and cooked to bring out the unique texture and flavors. Wisconsin burgers done right, every single time.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#127866;</div>
+        <div class="feature-title">Full Bar</div>
+        <div class="feature-text">Local and domestic brews in the bottle, can, or on tap. Wine, cocktails, and happy hour specials daily from 3-6 PM.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HAPPY HOUR BANNER -->
+<div class="happy-hour">
+  <h2 class="serif">Happy Hour: 3-6 PM Daily</h2>
+  <p>Drink specials every day of the week. Stop in after work!</p>
+</div>
+
+<!-- SPECIALS -->
+<section class="specials-section scroll-section" id="specials">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Nightly Specials</div>
+      <h2 class="section-title">What's Cookin' Tonight?</h2>
+      <div class="divider" style="background:var(--gold);"></div>
+      <p class="section-sub">Served 4-8 PM Sunday-Thursday, 4-9 PM Friday & Saturday</p>
+    </div>
+
+    <div class="specials-grid" id="specialsGrid"></div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section scroll-section" id="menu">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Our Menu</div>
+      <h2 class="section-title">From Our Kitchen to Your Table</h2>
+      <div class="divider"></div>
+      <p class="section-sub">Appetizers, sandwiches, salads, dinners, and a kids menu. Something for everyone.</p>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-card-img steaks" style="color:var(--gold);">&#129385;</div>
+        <div class="menu-card-body">
+          <div class="menu-card-title">Steaks & Dinners</div>
+          <div class="menu-card-text">Hand-cut locally raised steaks, prime rib (Fri/Sat), chicken dinners, and shrimp. All served with your choice of sides.</div>
+          <a href="#contact" class="btn btn-sm btn-maroon">Reserve a Table</a>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img burgers" style="color:var(--cream);">&#127828;</div>
+        <div class="menu-card-body">
+          <div class="menu-card-title">Burgers & Sandwiches</div>
+          <div class="menu-card-text">Juicy burgers, chicken sandwiches, wraps, and more. Gluten-free buns available. Upgrade to a 1/2 or double burger.</div>
+          <a href="tel:7156648350" class="btn btn-sm btn-maroon">Order Now</a>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img apps" style="color:var(--white);">&#127839;</div>
+        <div class="menu-card-body">
+          <div class="menu-card-title">Appetizers</div>
+          <div class="menu-card-text">White cheddar cheese curds, onion rings, deep fried mushrooms, mini tacos, mini corn dogs, fries, tots & more.</div>
+          <a href="#specials" class="btn btn-sm btn-maroon">See Specials</a>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img bar" style="color:var(--gold);">&#127867;</div>
+        <div class="menu-card-body">
+          <div class="menu-card-title">Bar & Drinks</div>
+          <div class="menu-card-text">Full bar with local and domestic beer on tap. Wine, cocktails, and daily drink specials during happy hour (3-6 PM).</div>
+          <a href="#specials" class="btn btn-sm btn-maroon">Happy Hour</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="scroll-section" id="reviews">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">What People Are Saying</div>
+      <h2 class="section-title">97% Recommended</h2>
+      <div class="divider"></div>
+      <p class="section-sub">Based on 51 reviews on Facebook. Here's what our guests love about The Timber Inn.</p>
+    </div>
+
+    <div class="reviews-grid" id="reviewsGrid"></div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section class="history-section scroll-section" id="history">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Our Story</div>
+      <h2 class="section-title">170 Years of History</h2>
+      <div class="divider" style="background:var(--gold);"></div>
+    </div>
+
+    <div class="history-content">
+      <div class="history-text">
+        <p>The Timber Inn sits on historic ground in Downsville, Wisconsin. On June 22, 1855, Ebenezer Thompson began a mill here, cutting a ditch across a bend in the Red Cedar River. The town grew up around the sawmill and was named after Captain B.B. Downs.</p>
+        <p>The Knapp, Stout, & Company built a boarding house on this very site — the building that would become The Timber Inn. Through floods, fires, and over a century of change, this landmark has endured.</p>
+        <p>Today, The Timber Inn carries on that tradition of hospitality — serving hand-cut steaks, cold drinks, and warm conversation to the community and visitors alike.</p>
+      </div>
+      <div class="history-visual">
+        <div class="history-year">1855</div>
+        <div class="history-label">Year Established</div>
+        <div class="history-timeline">
+          <div class="timeline-item">
+            <div class="timeline-year">1855</div>
+            <div class="timeline-desc">Mill Founded</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">1858</div>
+            <div class="timeline-desc">Capt. Downs</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">1883</div>
+            <div class="timeline-desc">Dam Rebuilt</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">Today</div>
+            <div class="timeline-desc">Still Serving</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO -->
+<section class="scroll-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Plan Your Visit</div>
+      <h2 class="section-title">Come See Us</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>&#128197; Kitchen Hours</h3>
+        <p>Sunday - Thursday: 11 AM - 8 PM<br>Friday & Saturday: 11 AM - 9 PM</p>
+        <br>
+        <p style="font-weight:700;color:var(--timber-dark);">Bar Open Until 1 AM</p>
+      </div>
+      <div class="info-card">
+        <h3>&#128205; Location</h3>
+        <p>e4496 County Road C<br>Menomonie, WI 54751<br>(Downsville)</p>
+        <br>
+        <a href="https://maps.google.com/?q=e4496+County+Road+C+Menomonie+WI+54751" target="_blank" class="btn btn-sm btn-maroon">Get Directions</a>
+      </div>
+      <div class="info-card">
+        <h3>&#128222; Reservations</h3>
+        <p>Call us to reserve your table, especially for Friday & Saturday dinner.</p>
+        <br>
+        <a href="tel:7156648350" class="btn btn-sm btn-gold" style="color:var(--timber-dark);">(715) 664-8350</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section scroll-section" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Get in Touch</div>
+      <h2 class="section-title">Contact Us</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="contact-grid">
+      <form class="contact-form" onsubmit="event.preventDefault();alert('Message sent! The Timber Inn will get back to you soon.');">
+        <input class="form-input" placeholder="Your Name" required>
+        <input class="form-input" type="email" placeholder="Your Email" required>
+        <textarea class="form-textarea" placeholder="Your Message" required></textarea>
+        <button class="btn btn-maroon" type="submit" style="width:100%;">Send Message</button>
+      </form>
+
+      <div class="contact-info">
+        <h3>Better Yet, See Us In Person!</h3>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">&#128205;</div>
+          <div class="contact-detail-text">
+            <div class="contact-detail-label">Address</div>
+            e4496 County Road C<br>Menomonie, WI 54751 (Downsville)
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">&#128222;</div>
+          <div class="contact-detail-text">
+            <div class="contact-detail-label">Phone</div>
+            <a href="tel:7156648350" style="color:var(--maroon);">(715) 664-8350</a>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">&#128337;</div>
+          <div class="contact-detail-text">
+            <div class="contact-detail-label">Hours</div>
+            Kitchen: Sun-Thu 11am-8pm | Fri-Sat 11am-9pm<br>Bar: Open until 1 AM
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">&#127866;</div>
+          <div class="contact-detail-text">
+            <div class="contact-detail-label">Happy Hour</div>
+            Every day 3-6 PM
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>The Timber Inn Bar & Grill</h3>
+      <p>A Downsville, Wisconsin landmark since 1855. Serving hand-cut steaks, juicy burgers, and cold drinks in a historic setting on the Red Cedar River. Come for the food, stay for the atmosphere.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#specials">Specials</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#history">History</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <a href="https://www.facebook.com/thetimberinn" target="_blank">Facebook</a>
+      <a href="tel:7156648350">(715) 664-8350</a>
+      <a href="https://maps.google.com/?q=e4496+County+Road+C+Menomonie+WI+54751" target="_blank">Directions</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">&copy; 2026 The Timber Inn Bar & Grill. All Rights Reserved.</div>
+    <div class="footer-credit">Built with love by Cole | Powered by family</div>
+  </div>
+</footer>
+
+<!-- CHATBOT -->
+<button class="chat-bubble" id="chatBubble" onclick="toggleChat()">&#128172;</button>
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-header">
+    <div>
+      <div class="chat-header-name">The Timber Inn</div>
+      <div class="chat-header-status">Online - How can we help?</div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">&times;</button>
+  </div>
+  <div class="chat-messages" id="chatMsgs">
+    <div class="chat-msg bot">
+      <div class="chat-msg-avatar">TI</div>
+      <div class="chat-msg-text">Welcome to The Timber Inn! I can help with our menu, tonight's specials, hours, directions, reservations, and more. What would you like to know?</div>
+    </div>
+  </div>
+  <div class="chat-quick" id="chatQuick">
+    <button class="chat-quick-btn" onclick="qAsk('specials')">Tonight's Special</button>
+    <button class="chat-quick-btn" onclick="qAsk('hours')">Hours</button>
+    <button class="chat-quick-btn" onclick="qAsk('menu')">Menu</button>
+    <button class="chat-quick-btn" onclick="qAsk('directions')">Directions</button>
+    <button class="chat-quick-btn" onclick="qAsk('happy')">Happy Hour</button>
+    <button class="chat-quick-btn" onclick="qAsk('reserve')">Reservations</button>
+  </div>
+  <div class="chat-input-area">
+    <input type="text" id="chatIn" placeholder="Ask about menu, hours, specials..." onkeypress="if(event.key==='Enter')sendMsg()">
+    <button class="chat-send" onclick="sendMsg()">&#10148;</button>
+  </div>
+</div>
+
+<script>
+// ===== SPECIALS =====
+const specials = [
+  { day: 'MON', name: 'Alfredo Night', detail: 'Chicken or Shrimp Alfredo served with salad and garlic bread' },
+  { day: 'TUE', name: 'Chicken Tenders', detail: '1/2 pound hand-dipped in our beer batter with fries (4-8 PM)' },
+  { day: 'WED', name: 'Burger Special', detail: '2 hamburgers & 1 order of crinkle cut fries, tots, or cottage fries' },
+  { day: 'THU', name: 'Taco Night', detail: 'Hard or soft shell beef tacos, taco salad, loaded nachos or loaded tots' },
+  { day: 'FRI', name: 'Fish Fry + Prime Rib', detail: 'Classic Wisconsin fish fry and our famous prime rib special' },
+  { day: 'SAT', name: 'Prime Rib Night', detail: 'Hand-cut prime rib served with your choice of sides' },
+  { day: 'SUN', name: 'Chef\'s Choice', detail: 'Rotating specials - call ahead to see what\'s cooking!' },
+];
+
+document.getElementById('specialsGrid').innerHTML = specials.map(s =>
+  `<div class="special-card">
+    <div class="special-day">${s.day}</div>
+    <div class="special-info">
+      <div class="special-name">${s.name}</div>
+      <div class="special-detail">${s.detail}</div>
+    </div>
+  </div>`
+).join('');
+
+// ===== REVIEWS (curated - best ones first!) =====
+const reviews = [
+  { stars: 5, text: 'Awesome steaks and great service. Highly recommended.', author: 'Roger T.', source: 'Facebook', date: '2022' },
+  { stars: 5, text: 'The prime rib was incredible and the service was excellent!', author: 'Mike B.', source: 'Facebook', date: '2021' },
+  { stars: 5, text: 'Best burgers in the area. The atmosphere is cozy and the staff is friendly. Love this place!', author: 'Local Regular', source: 'Facebook', date: '2023' },
+  { stars: 5, text: 'Great food, cold drinks, and a piece of Wisconsin history. What more could you ask for?', author: 'Happy Customer', source: 'Facebook', date: '2024' },
+  { stars: 5, text: 'We stop here every time we\'re passing through Downsville. The cheese curds are the real deal.', author: 'Traveler', source: 'Facebook', date: '2023' },
+  { stars: 5, text: 'The Wednesday burger special is unbeatable. Great value, great food.', author: 'Burger Fan', source: 'Facebook', date: '2024' },
+];
+
+document.getElementById('reviewsGrid').innerHTML = reviews.map(r =>
+  `<div class="review-card">
+    <div class="review-badge">Recommends</div>
+    <div class="review-stars">${'&#9733;'.repeat(r.stars)}</div>
+    <div class="review-text">"${r.text}"</div>
+    <div class="review-author">${r.author}</div>
+    <div class="review-source">${r.source} &bull; ${r.date}</div>
+  </div>`
+).join('');
+
+// ===== CHATBOT =====
+function toggleChat() {
+  const p = document.getElementById('chatPanel');
+  const b = document.getElementById('chatBubble');
+  p.classList.toggle('open');
+  b.style.display = p.classList.contains('open') ? 'none' : 'flex';
+}
+
+const kb = {
+  specials: "Here are tonight's specials! Served 4-8pm (Sun-Thu) or 4-9pm (Fri-Sat):\n\nMon: Chicken or Shrimp Alfredo\nTue: Beer Batter Chicken Tenders\nWed: Burger Special (2 burgers + fries!)\nThu: Taco Night\nFri: Fish Fry + Prime Rib\nSat: Prime Rib Night\nSun: Chef's Choice\n\nCall (715) 664-8350 to reserve your table!",
+  hours: "Here are our hours:\n\nKitchen:\nSunday - Thursday: 11 AM - 8 PM\nFriday & Saturday: 11 AM - 9 PM\n\nBar: Open until 1 AM every night\n\nHappy Hour: 3-6 PM daily!",
+  menu: "We've got something for everyone!\n\nSteaks: Hand-cut, locally raised, grilled to perfection\nBurgers: Juicy, lightly seasoned, gluten-free buns available\nAppetizers: Cheese curds, onion rings, fried mushrooms, mini tacos, mini corn dogs\nDinners: Chicken, shrimp, and more\nSalads, sandwiches, wraps, and a kids menu too!\n\nCall us at (715) 664-8350 to hear the full menu or ask about specials.",
+  directions: "We're located at:\ne4496 County Road C\nMenomonie, WI 54751\n(In Downsville)\n\nEasy to find - just head to Downsville and look for us on County Road C. Plenty of parking!",
+  happy: "Happy Hour is EVERY DAY from 3-6 PM!\n\nDrink specials on beer, cocktails, and more. Perfect way to start your evening. The bar stays open until 1 AM.",
+  reserve: "We'd love to save you a table!\n\nJust give us a call at (715) 664-8350. Reservations are especially recommended for Friday and Saturday dinner (prime rib nights fill up!).",
+  default: "I'm happy to help! Here's what I can tell you about:\n\n- Tonight's specials\n- Our menu\n- Hours of operation\n- Happy hour details\n- Directions to the restaurant\n- Reservations\n\nJust ask, or tap a button below!"
+};
+
+function match(msg) {
+  const l = msg.toLowerCase();
+  if (l.match(/special|tonight|what.*cook|monday|tuesday|wednesday|thursday|friday|saturday|sunday/)) return kb.specials;
+  if (l.match(/hour|open|close|when|time/)) return kb.hours;
+  if (l.match(/menu|food|eat|steak|burger|appetizer|cheese curd|fries|salad|kid/)) return kb.menu;
+  if (l.match(/direction|where|address|locat|find|drive|map/)) return kb.directions;
+  if (l.match(/happy|drink|beer|cocktail|wine|bar|3.*6|specials.*drink/)) return kb.happy;
+  if (l.match(/reserv|book|table|call|phone|prime rib/)) return kb.reserve;
+  return kb.default;
+}
+
+function addMsg(text, isUser) {
+  const m = document.getElementById('chatMsgs');
+  const d = document.createElement('div');
+  d.className = `chat-msg ${isUser?'user':'bot'}`;
+  d.innerHTML = `<div class="chat-msg-avatar">${isUser?'You':'TI'}</div><div class="chat-msg-text">${text.replace(/\n/g,'<br>')}</div>`;
+  m.appendChild(d);
+  m.scrollTop = m.scrollHeight;
+}
+
+function sendMsg() {
+  const i = document.getElementById('chatIn');
+  const msg = i.value.trim();
+  if (!msg) return;
+  addMsg(msg, true);
+  i.value = '';
+  document.getElementById('chatQuick').style.display = 'none';
+  setTimeout(() => addMsg(match(msg), false), 600);
+}
+
+function qAsk(t) {
+  const labels = {specials:"What's tonight's special?",hours:"What are your hours?",menu:"What's on the menu?",directions:"How do I get there?",happy:"Tell me about happy hour",reserve:"Can I make a reservation?"};
+  addMsg(labels[t], true);
+  document.getElementById('chatQuick').style.display = 'none';
+  setTimeout(() => addMsg(kb[t], false), 600);
+}
+
+// ===== SCROLL ANIMATIONS =====
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.scroll-section').forEach(el => obs.observe(el));
+
+// ===== SMOOTH SCROLL =====
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    e.preventDefault();
+    const t = document.querySelector(this.getAttribute('href'));
+    if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// ===== HIGHLIGHT TODAY'S SPECIAL =====
+const today = new Date().getDay();
+const dayMap = {0:'SUN',1:'MON',2:'TUE',3:'WED',4:'THU',5:'FRI',6:'SAT'};
+document.querySelectorAll('.special-card').forEach(card => {
+  if (card.querySelector('.special-day').textContent === dayMap[today]) {
+    card.style.borderColor = 'var(--gold)';
+    card.style.background = 'rgba(201,168,76,0.15)';
+    card.querySelector('.special-day').style.background = 'var(--gold)';
+    card.querySelector('.special-day').style.color = 'var(--timber-dark)';
+  }
+});
+</script>
+
+</body>
+</html>
